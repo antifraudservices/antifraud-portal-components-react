@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Present authorization-code wallet launches as a link and QR without a transaction-code prompt.
+
+
 ## 0.5.0 - 2026-11-25
 
 - Add an accessible account communications disclosure for calls, video calls,
