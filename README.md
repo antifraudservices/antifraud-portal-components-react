@@ -13,6 +13,7 @@ supply controlled state, localized content and trusted backend adapters.
 | Professional activation | `ProfessionalProfileActivationPanel`, `ExistingProfessionalProfilePanel` |
 | Qualifications | `QualificationEvidenceEditor`, `ProfessionalQualificationCard` |
 | Device assistance | `DeviceAssistancePreferences` |
+| Communications | `AccountCommunications`, `CommunicationThreads`, `AntifraudConversationSurface` |
 
 The package also provides wallet QR/deep-link presentation, verifier and
 issuance status, attestation review, workforce assignment controls,
@@ -34,6 +35,16 @@ Import `styles.css` once, or use the relevant independent stylesheet such as
 `identity-entry.css` or `professional-profile.css`. The shared shell accepts a
 header slot for the common `PortalHeader`, keeping typography, theme and text
 size consistent across applications. React and React DOM are peer dependencies.
+
+## Integrate communications
+
+Import `CommunicationThreads` from
+`antifraud-portal-components-react/communication-threads` and load
+`antifraud-portal-components-react/communication-threads.css` for its styles. The host supplies the visible
+thread identifiers and localized names, an optional description for each
+thread, and the current selection. `onSelect` receives the selected identifier
+or `undefined` for the combined view. The host resolves thread membership,
+loads the transcript, and manages read state and delivery.
 
 ## Integrate device assistance
 

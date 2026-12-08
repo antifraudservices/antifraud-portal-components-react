@@ -1,0 +1,31 @@
+.afpc-communication-threads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.afpc-communication-threads button {
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  font: inherit;
+  color: var(--afpc-text, var(--afcc-text, CanvasText));
+  background: var(--afpc-panel, var(--afcc-panel, Canvas));
+  border: 1px solid var(--afpc-border, var(--afcc-border, GrayText));
+  border-radius: .75rem;
+  cursor: pointer;
+}
+
+.afpc-communication-threads button[aria-pressed='true'] {
+  background: var(--afpc-panel-muted, var(--afcc-panel-muted, Canvas));
+  border-color: var(--afpc-accent, var(--afcc-turquoise, LinkText));
+}
+
+.afpc-communication-threads button:focus-visible {
+  outline: 2px solid var(--afpc-accent, var(--afcc-turquoise, LinkText));
+  outline-offset: 2px;
+}
+
+.afpc-communication-threads small {
+  display: block;
+  color: var(--afpc-muted, var(--afcc-muted, GrayText));
+}

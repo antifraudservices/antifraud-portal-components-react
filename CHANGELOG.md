@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a controlled communication thread selector with accessible descriptions and selection feedback for sector portals.
+
 ## 0.5.1 - 2026-12-04
 
 - Present authorization-code wallet launches as a link and QR without a transaction-code prompt.
