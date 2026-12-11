@@ -1,6 +1,6 @@
 {
   "name": "antifraud-portal-components-react",
-  "version": "0.5.1",
+  "version": "0.5.4",
   "description": "Reusable React components for neutral antifraud verification and attestation journeys",
   "type": "module",
   "main": "./dist/index.js",
@@ -19,6 +19,11 @@
       "default": "./dist/account-communications.js"
     },
     "./account-communications.css": "./dist/account-communications.css",
+    "./communication-threads": {
+      "types": "./dist/communication-threads.d.ts",
+      "default": "./dist/communication-threads.js"
+    },
+    "./communication-threads.css": "./dist/communication-threads.css",
     "./wallet-offer-panel": {
       "types": "./dist/wallet-offer-panel.d.ts",
       "default": "./dist/wallet-offer-panel.js"
@@ -122,7 +127,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs'); for(const file of ['current-subject-selector.css','account-communications.css','styles.css','device-assistance-preferences.css','service-activation.css','identity-entry.css','professional-profile.css'])fs.copyFileSync('src/'+file,'dist/'+file)\"",
+    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs'); for(const file of ['current-subject-selector.css','account-communications.css','communication-threads.css','styles.css','device-assistance-preferences.css','service-activation.css','identity-entry.css','professional-profile.css'])fs.copyFileSync('src/'+file,'dist/'+file)\"",
     "test": "vitest run",
     "test:legacy:workforce": "vitest run test/organization-workforce-administration.test.tsx",
     "typecheck": "tsc -p tsconfig.json --noEmit"

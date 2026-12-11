@@ -44,3 +44,18 @@ it('announces the host-provided unread count and keeps an empty state in the pan
   fireEvent.click(screen.getByRole('button', { name: 'Close' }))
   expect(screen.getByRole('button', { name: 'Communications' })).toHaveFocus()
 })
+
+it('closes the disclosure only when its compact destination opens', () => {
+  const open = vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true)
+  render(<AccountCommunications copy={copy} groups={[{ label: copy.recent, entries: [{
+    id: 'notice', kind: 'text', title: 'Emergency update', destination: { label: 'Open emergency update', open },
+  }] }]} />)
+  const trigger = screen.getByRole('button', { name: copy.title })
+  fireEvent.click(trigger)
+  const arrow = screen.getByRole('button', { name: 'Open emergency update' })
+  expect(arrow).not.toHaveTextContent('Open emergency update')
+  fireEvent.click(arrow)
+  expect(trigger).toHaveAttribute('aria-expanded', 'true')
+  fireEvent.click(arrow)
+  expect(trigger).toHaveAttribute('aria-expanded', 'false')
+})

@@ -1,0 +1,81 @@
+.afpc-communication-threads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.afpc-communication-threads button {
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  font: inherit;
+  color: var(--afpc-text, var(--afcc-text, CanvasText));
+  background: var(--afpc-panel, var(--afcc-panel, Canvas));
+  border: 1px solid var(--afpc-border, var(--afcc-border, GrayText));
+  border-radius: .75rem;
+  cursor: pointer;
+}
+
+.afpc-communication-threads button[aria-pressed='true'] {
+  background: var(--afpc-panel-muted, var(--afcc-panel-muted, Canvas));
+  border-color: var(--afpc-accent, var(--afcc-turquoise, LinkText));
+}
+
+.afpc-communication-threads button:focus-visible {
+  outline: 2px solid var(--afpc-accent, var(--afcc-turquoise, LinkText));
+  outline-offset: 2px;
+}
+
+.afpc-communication-threads small {
+  display: block;
+  color: var(--afpc-muted, var(--afcc-muted, GrayText));
+}
+
+.afpc-communication-thread-picker { display: grid; gap: .35rem; max-width: 30rem; }
+.afpc-communication-thread-picker select {
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+  background: var(--afpc-panel, Canvas);
+  color: inherit;
+  border: 1px solid var(--afpc-border, GrayText);
+  border-radius: .65rem;
+  font: inherit;
+}
+
+.antifraud-conversation-surface .antifraud-conversation-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+.antifraud-conversation-date {
+  align-self: stretch;
+  border-bottom: 1px solid var(--afpc-border, GrayText);
+  padding-block: .35rem;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.antifraud-conversation-surface .antifraud-conversation-message {
+  align-self: flex-start;
+  box-sizing: border-box;
+  max-width: min(100%, 38rem);
+  margin: 0;
+  padding: .6rem .8rem;
+  background: color-mix(in srgb, CanvasText 6%, Canvas);
+  color: CanvasText;
+  border-radius: .85rem;
+  overflow-wrap: anywhere;
+  scroll-margin-block: 8rem;
+}
+.antifraud-conversation-surface .antifraud-conversation-message[data-direction="outgoing"] {
+  align-self: flex-end;
+  background: color-mix(in srgb, #f8b679 26%, Canvas);
+}
+.antifraud-conversation-surface .antifraud-conversation-message[data-direction="system"] {
+  background: transparent;
+  border-radius: 0;
+  border-inline-start: .2rem solid #b96931;
+}
+.antifraud-conversation-message-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; font-size: .8rem; }
+.antifraud-conversation-message p { margin: .25rem 0 0; }
+.antifraud-conversation-message:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

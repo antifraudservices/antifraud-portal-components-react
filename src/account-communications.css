@@ -63,3 +63,30 @@
     75% { transform: rotate(18deg); }
   }
 }
+
+.afpc-account-communications-panel li[data-compact] {
+  position: relative;
+  padding: .6rem 3.25rem .6rem .5rem;
+  gap: .15rem;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--afpc-border, #64748b);
+}
+.afpc-account-communications-entry-meta { font-size: .85rem; }
+.afpc-account-communications-destination {
+  position: absolute;
+  inset-inline-end: .25rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .6rem;
+  font: inherit;
+  cursor: pointer;
+}
+.afpc-account-communications-destination:is(:hover, :focus-visible) {
+  border-color: currentColor;
+}

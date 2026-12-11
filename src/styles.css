@@ -2,6 +2,7 @@
 @import './device-assistance-preferences.css';
 @import './identity-entry.css';
 @import './professional-profile.css';
+@import './communication-threads.css';
 
 .afpc-public-offering-directory { color: var(--afpc-text); background: var(--afpc-surface); padding: clamp(1rem, 4vw, 3rem); border-radius: 1.25rem; }
 :is([data-theme='dark'], .dark) .afpc-public-offering-directory {

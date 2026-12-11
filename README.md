@@ -13,6 +13,7 @@ supply controlled state, localized content and trusted backend adapters.
 | Professional activation | `ProfessionalProfileActivationPanel`, `ExistingProfessionalProfilePanel` |
 | Qualifications | `QualificationEvidenceEditor`, `ProfessionalQualificationCard` |
 | Device assistance | `DeviceAssistancePreferences` |
+| Communications | `AccountCommunications`, `CommunicationThreads`, `AntifraudConversationSurface` |
 
 The package also provides wallet QR/deep-link presentation, verifier and
 issuance status, attestation review, workforce assignment controls,
@@ -34,6 +35,16 @@ Import `styles.css` once, or use the relevant independent stylesheet such as
 `identity-entry.css` or `professional-profile.css`. The shared shell accepts a
 header slot for the common `PortalHeader`, keeping typography, theme and text
 size consistent across applications. React and React DOM are peer dependencies.
+
+## Integrate communications
+
+Import `CommunicationThreads` from
+`antifraud-portal-components-react/communication-threads` and load
+`antifraud-portal-components-react/communication-threads.css` for its styles. The host supplies the visible
+thread identifiers and localized names, an optional description for each
+thread, and the current selection. `onSelect` receives the selected identifier
+or `undefined` for the combined view. The host resolves thread membership,
+loads the transcript, and manages read state and delivery.
 
 ## Integrate device assistance
 
@@ -90,3 +101,12 @@ and, for paid services, matching quote identifiers. The host validates these
 against its own configuration and keeps checkout and invoice links, dates
 and activation outcomes current. The host handles retries using the original
 activation identifier.
+
+## Accessibility
+
+Screens and collapsible sections use a required localized title, with an
+optional localized subtitle and description. The host supplies copy for the
+active locale. The [shared accessibility contract](https://github.com/antifraudservices/antifraud-common-components-react/blob/30b8843e3c652f68b2709a0cea01c64a70aab8aa/docs/COMPONENT_INTEGRATION.md#shared-screen-and-disclosure-accessibility)
+covers heading hierarchy, accessible names, keyboard interaction and
+expanded-state semantics. This is an adoption requirement for a future
+shared component version.

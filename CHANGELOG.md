@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Keep the conversation draft until the host confirms delivery and allow retry after a failed send.
+
+- Provide compact account notification destinations, a controlled thread dropdown and a dated web conversation history.
+
+- Add a controlled communication thread selector with accessible descriptions and selection feedback for sector portals.
+
 ## 0.5.1 - 2026-12-04
 
 - Present authorization-code wallet launches as a link and QR without a transaction-code prompt.
