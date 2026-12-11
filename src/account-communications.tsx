@@ -11,6 +11,7 @@ export type AccountCommunicationEntry = Readonly<{
   subject?: string
   time?: Readonly<{ dateTime: string; label: string }>
   content?: ReactNode
+  destination?: Readonly<{ label: string; open(): boolean }>
 }>
 
 type AccountCommunicationsProps = Readonly<{
@@ -78,11 +79,17 @@ export function AccountCommunications({ copy, live, notice, groups, pending, err
       {groups.filter(group => group.entries.length > 0).map(group => <section key={group.label}>
         <h3>{group.label}</h3>
         <ul>
-          {group.entries.map(entry => <li key={entry.id}>
+          {group.entries.map(entry => <li key={entry.id} data-compact={entry.destination ? true : undefined}>
             <div className="afpc-account-communications-entry-title"><CommunicationIcon kind={entry.kind} /><strong>{entry.title}</strong></div>
-            {entry.subject ? <p>{entry.subject}</p> : null}
-            {entry.time ? <time dateTime={entry.time.dateTime}>{entry.time.label}</time> : null}
+            {entry.subject || entry.time ? <p className="afpc-account-communications-entry-meta">{entry.subject && <span>{entry.subject}</span>}
+              {entry.subject && entry.time ? ' · ' : null}
+              {entry.time ? <time dateTime={entry.time.dateTime}>{entry.time.label}</time> : null}
+            </p> : null}
             {entry.content}
+            {entry.destination && <button type="button" className="afpc-account-communications-destination"
+              aria-label={entry.destination.label} onClick={() => { if (entry.destination?.open()) setOpen(false) }}>
+              <span aria-hidden="true">→</span>
+            </button>}
           </li>)}
         </ul>
       </section>)}

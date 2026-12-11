@@ -40,3 +40,13 @@ it('returns to the all view when a selected thread is no longer available', () =
   view.rerender(<CommunicationThreads options={[]} copy={copy} onSelect={onSelect} />)
   expect(screen.queryByRole('navigation')).toBeNull()
 })
+
+it('offers a compact controlled thread picker for card workspaces', () => {
+  const onSelect = vi.fn()
+  render(<CommunicationThreads presentation="select" options={options} selectedId="consultation" copy={copy} onSelect={onSelect} />)
+  const picker = screen.getByRole('combobox', { name: copy.label })
+  expect(picker).toHaveValue('consultation')
+  fireEvent.change(picker, { target: { value: 'documents' } })
+  expect(onSelect).toHaveBeenLastCalledWith('documents')
+  expect(picker).toHaveValue('consultation')
+})

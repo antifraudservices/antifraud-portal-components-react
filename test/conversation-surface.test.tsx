@@ -34,3 +34,31 @@ describe('AntifraudConversationSurface', () => {
     expect(onSendText).toHaveBeenCalledWith('Host-owned send')
   })
 })
+
+it('dates the web history and distinguishes an authored message from a recorded event', async () => {
+  const { AntifraudConversationSurface: WebConversation } = await import('../src/conversation-surface.web.js')
+  const createdAt = new Date('2026-11-06T12:00:00.000Z')
+  const user = { _id: 'Person/self', name: 'Me' }
+  render(<WebConversation locale="es" messages={[
+    { _id: 'sent', text: 'Hola', user, createdAt },
+    { _id: 'event', text: 'Ingreso', user, createdAt, system: true },
+  ]} currentUser={user} onSendText={() => undefined} composerEnabled={false} />)
+  expect(screen.getByText('Hola').closest('li')).toHaveAttribute('data-direction', 'outgoing')
+  expect(screen.getByText('Ingreso').closest('li')).toHaveAttribute('data-direction', 'system')
+  expect(screen.getByText('Ingreso').closest('li')?.querySelector('time')).toHaveAttribute('datetime', createdAt.toISOString())
+})
+
+it('keeps unsent text if delivery rejects and clears it only after a confirmed retry', async () => {
+  const { AntifraudConversationSurface: WebConversation } = await import('../src/conversation-surface.web.js')
+  const { waitFor } = await import('@testing-library/react')
+  const onSendText=vi.fn().mockRejectedValueOnce(new Error('retryable')).mockResolvedValueOnce(undefined)
+  render(<WebConversation messages={[]} currentUser={{_id:'controller'}} onSendText={onSendText}/>)
+  const input=screen.getByRole('textbox',{name:'Message'})
+  fireEvent.change(input,{target:{value:'Arrival confirmed'}})
+  fireEvent.click(screen.getByRole('button',{name:'Send'}))
+  await waitFor(()=>expect(screen.getByRole('button',{name:'Send'})).toBeEnabled())
+  expect(input).toHaveValue('Arrival confirmed')
+  fireEvent.click(screen.getByRole('button',{name:'Send'}))
+  await waitFor(()=>expect(input).toHaveValue(''))
+  expect(onSendText).toHaveBeenCalledTimes(2)
+})

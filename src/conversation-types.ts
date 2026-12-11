@@ -11,6 +11,7 @@ export type AntifraudConversationMessage = Readonly<Record<string, unknown>> & {
   text: string
   createdAt: Date | number
   user: AntifraudConversationUser
+  system?: boolean
   audio?: string
   image?: string
   file?: Readonly<{ uri: string; name: string; type?: string }>

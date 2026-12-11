@@ -13,6 +13,7 @@ export type CommunicationThreadsProps = Readonly<{
   selectedId?: string
   onSelect(id?: string): void
   copy: Readonly<{ label: string; all: string }>
+  presentation?: 'buttons' | 'select'
   className?: string
   optionClassName?: string
   selectedOptionClassName?: string
@@ -24,6 +25,7 @@ export function CommunicationThreads({
   selectedId,
   onSelect,
   copy,
+  presentation = 'buttons',
   className,
   optionClassName,
   selectedOptionClassName,
@@ -32,6 +34,17 @@ export function CommunicationThreads({
   if (!options.length) return null
 
   const activeId = options.find(option => option.id === selectedId)?.id
+  if (presentation === 'select') {
+    return <label className={className ?? 'afpc-communication-thread-picker'}>
+      <span>{copy.label}</span>
+      <select aria-label={copy.label} value={activeId ?? ''} onChange={event => onSelect(event.currentTarget.value || undefined)}>
+        <option value="">{copy.all}</option>
+        {options.map(option => <option key={option.id} value={option.id}>
+          {option.detail ? `${option.label} · ${option.detail}` : option.label}
+        </option>)}
+      </select>
+    </label>
+  }
   const optionClass = (active: boolean) => active ? selectedOptionClassName ?? optionClassName : optionClassName
 
   return <nav aria-label={copy.label} className={className ?? 'afpc-communication-threads'}>
