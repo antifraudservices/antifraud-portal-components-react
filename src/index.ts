@@ -27,3 +27,5 @@ export * from './document-section-panel.js'
 export * from './fulfillment-approval-panel.js'
 
 export * from './invoice-issuance-panel.js'
+
+export * from './standing-invoice-access-panel.js'
