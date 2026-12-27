@@ -1,0 +1,37 @@
+// Flow contract: explicitly open a granted section, file an original under its allowed classification, and use the exact version link. A read-only section has no filing controls.
+import userEvent from '@testing-library/user-event'
+import {cleanup, fireEvent, render, screen} from '@testing-library/react'
+import {afterEach, expect, it, vi} from 'vitest'
+import {DocumentSectionPanel} from '../src/document-section-panel.js'
+
+afterEach(cleanup)
+
+const classification = 'https://schema.org/DigitalDocument'
+const original = {entryId: 'entry-a', artifactId: 'version-a', documentReference: 'agreement:a', classification, origin: 'uploaded' as const}
+const choices = [
+  {id: 'agreements', classifications: [{id: classification, mediaTypes: ['application/pdf']}], read: true, write: true},
+  {id: 'read-only', classifications: [{id: classification, mediaTypes: ['application/pdf']}], read: true, write: false},
+]
+
+it('files a selected original and uses the selected section and version for download', async () => {
+  const list = vi.fn(async () => ({entries: [] as typeof original[]}))
+  const upload = vi.fn(async () => original)
+  const download = vi.fn(() => '/original/file')
+  render(<DocumentSectionPanel actions={{
+    catalog: async () => ({sections: choices, providers: []}), list, upload, link: vi.fn(), download,
+  }} />)
+  fireEvent.click(screen.getByRole('button', {name: 'Find my document sections'}))
+  fireEvent.click(await screen.findByRole('button', {name: 'Agreements'}))
+  await screen.findByText('No originals filed here yet.')
+  expect(list).toHaveBeenCalledWith('agreements', undefined)
+  fireEvent.change(screen.getByLabelText('Document reference'), {target: {value: 'agreement:a'}})
+  const file = new File(['%PDF-1.4'], 'sample.pdf', {type: 'application/pdf'})
+  await userEvent.upload(screen.getByLabelText('Original file'), file)
+  fireEvent.submit(screen.getByRole('button', {name: 'File original'}).closest('form')!)
+  expect(await screen.findByRole('link', {name: 'Download agreement:a'})).toHaveAttribute('href', '/original/file')
+  expect(upload).toHaveBeenCalledWith('agreements', {documentReference: 'agreement:a', classification}, file)
+  expect(download).toHaveBeenCalledWith('agreements', original)
+  fireEvent.click(screen.getByRole('button', {name: 'Read only'}))
+  await screen.findByText('No originals filed here yet.')
+  expect(screen.queryByLabelText('Original file')).toBeNull()
+})

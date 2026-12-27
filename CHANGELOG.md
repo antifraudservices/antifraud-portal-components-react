@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+- Create a supplier signing request from an approved invoice reference and
+  open the exact version from the assigned invoice signing inbox.
+
+- Review and explicitly approve an addressed supplier invoice, with exact
+  original links and version readback. Reuse the recipient approval controls.
+
+- Request acceptance of an approved order and open addressed reviews
+  from the shared fulfillment inbox.
+
+- Review addressed delivery and service requests and require explicit
+  confirmation before requesting recipient wallet approval.
+
+- Present approved private document sections, original filing and exact-version
+  download in one shared Personal and Professional panel.
+
+- Select education credentials and request a private booklet download in
+  the shared holder workspace.
+
+- Show addressed agreement invitations and open the ready items from the
+  shared agreement approval panel.
+
+- Present agreement review, exact original download, explicit approval
+  confirmation and current signature progress in a shared panel.
+
 - Keep the conversation draft until the host confirms delivery and allow retry after a failed send.
 
 - Provide compact account notification destinations, a controlled thread dropdown and a dated web conversation history.
