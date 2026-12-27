@@ -41,14 +41,15 @@ export function DocumentSectionPanel({actions}: Readonly<{actions: DocumentSecti
   const fileTypes = section?.classifications.find(type => type.id === classification)?.mediaTypes
   const providers = catalog?.providers ?? []
 
-  async function run(action: () => Promise<void>, fallback: string) {
+  async function run(action: () => Promise<void>, fallback: string, filingUpload = false) {
     if (busy) return
     setBusy(true)
     setNotice(undefined)
     try {
       await action()
-    } catch {
-      setNotice({text: fallback, error: true})
+    } catch (error) {
+      const text = filingUpload && error instanceof Error && error.name === 'DocumentUploadAdmissionError' ? error.message : fallback
+      setNotice({text, error: true})
     } finally {
       setBusy(false)
     }
@@ -79,7 +80,7 @@ export function DocumentSectionPanel({actions}: Readonly<{actions: DocumentSecti
       form.reset()
       setFile(undefined)
       setNotice({text: 'Original filed.'})
-    }, 'The original could not be filed.')
+    }, 'The original could not be filed.', kind === 'upload')
   }
 
   return <section aria-labelledby={titleId} aria-busy={busy}>

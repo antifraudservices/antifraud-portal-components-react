@@ -1,4 +1,4 @@
-// Flow contract: display approved labels and explicitly open a granted section, file an original under its allowed classification, and use the exact version link. A read-only section has no filing controls.
+// Flow contract: display approved labels and explicitly open a granted section, file an original under its allowed classification, and use the exact version link. A read-only section has no filing controls. Upload rejections retain file selection and display the safe recovery message.
 import userEvent from '@testing-library/user-event'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {afterEach, expect, it, vi} from 'vitest'
@@ -36,4 +36,25 @@ it('files a selected original and uses the selected section and version for down
   fireEvent.click(screen.getByRole('button', {name: 'Read only'}))
   await screen.findByText('No originals filed here yet.')
   expect(screen.queryByLabelText('Original file')).toBeNull()
+})
+
+it('explains a refused upload and keeps the selected file available for retry', async () => {
+  const message = 'The file safety check is temporarily unavailable. Try again later.'
+  const upload = vi.fn(async () => {
+    throw Object.assign(new Error(message), {name: 'DocumentUploadAdmissionError'})
+  })
+  render(<DocumentSectionPanel actions={{
+    catalog: async () => ({sections: choices, providers: []}), list: async () => ({entries: []}),
+    upload, link: vi.fn(), download: vi.fn(),
+  }} />)
+  fireEvent.click(screen.getByRole('button', {name: 'Find my document sections'}))
+  fireEvent.click(await screen.findByRole('button', {name: 'Signed agreements'}))
+  await screen.findByText('No originals filed here yet.')
+  fireEvent.change(screen.getByLabelText('Document reference'), {target: {value: 'agreement:a'}})
+  await userEvent.upload(screen.getByLabelText('Original file'), new File(['%PDF-1.4'], 'agreement.pdf', {type: 'application/pdf'}))
+  fireEvent.submit(screen.getByRole('button', {name: 'File original'}).closest('form')!)
+  expect(await screen.findByRole('alert')).toHaveTextContent(message)
+  expect(screen.getByRole('button', {name: 'File original'})).toBeEnabled()
+  expect(screen.getByLabelText('Document reference')).toHaveValue('agreement:a')
+  expect(screen.queryByText('Original filed.')).toBeNull()
 })
