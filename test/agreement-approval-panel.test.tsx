@@ -1,4 +1,4 @@
-// Flow contract: an agreement review exposes the exact original and requests signing only after explicit confirmation. Unsigned, unavailable and completed states never present an enabled approval.
+// Flow contract: an agreement review exposes the exact original and requests signing only after explicit confirmation. Unsigned, unavailable and completed states never present an enabled approval. Offer downloads only for completed entries with the server export permission.
 import {fireEvent, render, screen} from '@testing-library/react'
 import {describe, expect, it, vi} from 'vitest'
 import {AgreementApprovalPanel} from '../src/agreement-approval-panel.js'
@@ -53,4 +53,19 @@ describe('addressed agreement invitations', () => {
     fireEvent.click(screen.getByRole('button', {name: 'Load more agreements'}))
     expect(onMore).toHaveBeenCalledTimes(1)
   })
+})
+
+
+it('offers the exact offline download only for a permitted completed agreement', () => {
+  render(<AgreementApprovalPanel version="" onVersionChange={vi.fn()} onReview={vi.fn()} onApprove={vi.fn()}
+    onConfirmed={vi.fn()} confirmed={false} inbox={{onOpen: vi.fn(), onReload: vi.fn(), onMore: vi.fn(),
+      offlineHref: version => '/agreements?offline=1&version=' + encodeURIComponent(version),
+      entries: [
+        {agreementReference: 'Authorized agreement', manifestVersion: 'version:a', status: 'complete', canExportOffline: true},
+        {agreementReference: 'Unavailable agreement', manifestVersion: 'version:b', status: 'complete'},
+        {agreementReference: 'Waiting agreement', manifestVersion: 'version:c', status: 'waiting', canExportOffline: true},
+      ]}} />)
+  const link = screen.getByRole('link', {name: 'Download signed agreement for offline verification'})
+  expect(link.getAttribute('href')).toBe('/agreements?offline=1&version=version%3Aa')
+  expect(link.hasAttribute('download')).toBe(true)
 })
