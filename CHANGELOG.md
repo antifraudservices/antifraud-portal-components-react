@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explain governed document upload refusals and keep the selected file and filing details available.
+
 - Display approved section and document type labels while keeping identifiers for filing and downloads.
 
 - Add a shared future invoice access panel with explicit buyer approval and withdrawal of active rules.
