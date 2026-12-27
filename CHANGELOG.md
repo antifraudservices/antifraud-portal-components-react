@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Offer the private offline download on eligible completed agreements.
+
 - Create a supplier signing request from an approved invoice reference and
   open the exact version from the assigned invoice signing inbox.
 

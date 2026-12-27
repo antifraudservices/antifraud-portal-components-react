@@ -18,6 +18,7 @@ export type AgreementInvitationItem = Readonly<{
   agreementReference: string
   manifestVersion: string
   status: 'ready' | 'waiting' | 'signed' | 'complete'
+  canExportOffline?: true
 }>
 
 type AgreementInbox = Readonly<{
@@ -26,6 +27,7 @@ type AgreementInbox = Readonly<{
   onReload: () => void
   onMore: () => void
   onOpen: (version: string) => void
+  offlineHref?: (version: string) => string
 }>
 
 const invitationStatus = {
@@ -62,6 +64,10 @@ export function AgreementApprovalPanel({
         {inbox.entries.map(item => <li key={item.manifestVersion}>
           <strong>{item.agreementReference}</strong>
           <p>{invitationStatus[item.status]}</p>
+          {item.status === 'complete' && item.canExportOffline && inbox.offlineHref &&
+            <a href={inbox.offlineHref(item.manifestVersion)} download>
+              Download signed agreement for offline verification
+            </a>}
           {item.status === 'ready' && <button type="button" onClick={() => inbox.onOpen(item.manifestVersion)}
             disabled={busy}>Review {item.agreementReference}</button>}
         </li>)}
