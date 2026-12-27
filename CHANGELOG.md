@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a shared future invoice access panel with explicit buyer approval and withdrawal of active rules.
+
 - Offer the private offline download on eligible completed agreements.
 
 - Create a supplier signing request from an approved invoice reference and
