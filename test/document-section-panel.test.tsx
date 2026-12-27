@@ -1,4 +1,4 @@
-// Flow contract: explicitly open a granted section, file an original under its allowed classification, and use the exact version link. A read-only section has no filing controls.
+// Flow contract: display approved labels and explicitly open a granted section, file an original under its allowed classification, and use the exact version link. A read-only section has no filing controls.
 import userEvent from '@testing-library/user-event'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {afterEach, expect, it, vi} from 'vitest'
@@ -9,7 +9,7 @@ afterEach(cleanup)
 const classification = 'https://schema.org/DigitalDocument'
 const original = {entryId: 'entry-a', artifactId: 'version-a', documentReference: 'agreement:a', classification, origin: 'uploaded' as const}
 const choices = [
-  {id: 'agreements', classifications: [{id: classification, mediaTypes: ['application/pdf']}], read: true, write: true},
+  {id: 'agreements', label: 'Signed agreements', classifications: [{id: classification, label: 'Signed business record', mediaTypes: ['application/pdf']}], read: true, write: true},
   {id: 'read-only', classifications: [{id: classification, mediaTypes: ['application/pdf']}], read: true, write: false},
 ]
 
@@ -21,9 +21,11 @@ it('files a selected original and uses the selected section and version for down
     catalog: async () => ({sections: choices, providers: []}), list, upload, link: vi.fn(), download,
   }} />)
   fireEvent.click(screen.getByRole('button', {name: 'Find my document sections'}))
-  fireEvent.click(await screen.findByRole('button', {name: 'Agreements'}))
+  fireEvent.click(await screen.findByRole('button', {name: 'Signed agreements'}))
   await screen.findByText('No originals filed here yet.')
   expect(list).toHaveBeenCalledWith('agreements', undefined)
+  expect(screen.getByRole('heading', {name: 'Signed agreements'})).toBeVisible()
+  expect(screen.getByRole('option', {name: 'Signed business record'})).toHaveValue(classification)
   fireEvent.change(screen.getByLabelText('Document reference'), {target: {value: 'agreement:a'}})
   const file = new File(['%PDF-1.4'], 'sample.pdf', {type: 'application/pdf'})
   await userEvent.upload(screen.getByLabelText('Original file'), file)

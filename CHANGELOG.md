@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Display approved section and document type labels while keeping identifiers for filing and downloads.
+
 - Add a shared future invoice access panel with explicit buyer approval and withdrawal of active rules.
 
 - Offer the private offline download on eligible completed agreements.
