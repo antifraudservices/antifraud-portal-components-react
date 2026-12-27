@@ -2,7 +2,8 @@ import {useId, useState, type FormEvent} from 'react'
 
 type Section = Readonly<{
   id: string
-  classifications: readonly Readonly<{id: string; mediaTypes: readonly string[]}>[]
+  label?: string
+  classifications: readonly Readonly<{id: string; label?: string; mediaTypes: readonly string[]}>[]
   read: boolean
   write: boolean
 }>
@@ -94,11 +95,11 @@ export function DocumentSectionPanel({actions}: Readonly<{actions: DocumentSecti
     {catalog && catalog.sections.length > 0 && <ul>
       {catalog.sections.map(item => <li key={item.id}>
         <button type="button" aria-pressed={section?.id === item.id} disabled={busy}
-          onClick={() => void run(() => open(item), 'This section could not be opened.')}>{sectionLabel(item.id)}</button>
+          onClick={() => void run(() => open(item), 'This section could not be opened.')}>{item.label ?? sectionLabel(item.id)}</button>
       </li>)}
     </ul>}
     {section && <div key={section.id}>
-      <h3>{sectionLabel(section.id)}</h3>
+      <h3>{section.label ?? sectionLabel(section.id)}</h3>
       {page && page.entries.length === 0 && <p>No originals filed here yet.</p>}
       {page && page.entries.length > 0 && <ul>
         {page.entries.map(entry => <li key={entry.entryId}>
@@ -121,7 +122,7 @@ export function DocumentSectionPanel({actions}: Readonly<{actions: DocumentSecti
           </label>
           <label>Document type
             <select value={classification} onChange={event => setClassification(event.target.value)} required>
-              {section.classifications.map(type => <option key={type.id} value={type.id}>{classificationLabel(type.id)}</option>)}
+              {section.classifications.map(type => <option key={type.id} value={type.id}>{type.label ?? classificationLabel(type.id)}</option>)}
             </select>
           </label>
           {providers.length > 0 && <label>Original source
