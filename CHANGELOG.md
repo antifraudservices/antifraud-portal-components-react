@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Offer a printable signature annex action for the same selected education credentials.
+
 - Show an authorized filing owner an action to publish invitations for the selected approved agreement version.
 
 - Offer separate protected downloads for the signed agreement package and the printable PDF annex.

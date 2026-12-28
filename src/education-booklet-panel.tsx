@@ -18,10 +18,11 @@ type EducationBookletPanelProps = Readonly<{
   onMore: () => void
   onToggle: (version: string, selected: boolean) => void
   onDownload: () => void
+  onDownloadAnnex?: () => void
 }>
 
 export function EducationBookletPanel({
-  items, selected, hasMore, busy, message, error, onLoad, onMore, onToggle, onDownload,
+  items, selected, hasMore, busy, message, error, onLoad, onMore, onToggle, onDownload, onDownloadAnnex,
 }: EducationBookletPanelProps) {
   const id = useId()
   return <section aria-labelledby={id}>
@@ -47,8 +48,13 @@ export function EducationBookletPanel({
       <p role="status">{selected.length} selected</p>
     </> : <p>No credentials found on this page.</p>)}
     {hasMore && <button type="button" onClick={onMore} disabled={busy}>Load more credentials</button>}
-    {items && <p>Your download contains the original files for the credentials you select.</p>}
+    {items && <p>{onDownloadAnnex
+      ? 'The booklet contains the original files. Keep it with the printable signature annex.'
+      : 'Your download contains the original files for the credentials you select.'}</p>}
     <button type="button" onClick={onDownload} disabled={busy || selected.length === 0}>Download selected credentials</button>
+    {onDownloadAnnex && <button type="button" onClick={onDownloadAnnex} disabled={busy || selected.length === 0}>
+      Download printable signature annex (PDF)
+    </button>}
     {message && <p role={error ? 'alert' : 'status'}>{message}</p>}
   </section>
 }
