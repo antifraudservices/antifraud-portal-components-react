@@ -1,4 +1,4 @@
-// Flow contract: an agreement review exposes the exact original and requests signing only after explicit confirmation. Unsigned, unavailable and completed states never present an enabled approval. Offer downloads only for completed entries with the server export permission. The PDF also requires explicit server support and its own destination.
+// Flow contract: an agreement review exposes the exact original and requests signing only after explicit confirmation. Unsigned, unavailable and completed states never present an enabled approval. Offer downloads only for completed entries with the server export permission. The PDF requires explicit server support and its own destination. Invitation publication passes the selected version only when the inbox advertises authority.
 import {fireEvent, render, screen} from '@testing-library/react'
 import {describe, expect, it, vi} from 'vitest'
 import {AgreementApprovalPanel} from '../src/agreement-approval-panel.js'
@@ -95,4 +95,23 @@ it('offers the printable annex only for a completed entry with both server flags
     offlineHref: version => '/download?version=' + encodeURIComponent(version),
   }}/>)
   expect(screen.queryByRole('link', {name})).toBeNull()
+})
+
+it('publishes invitations only when the inbox grants the owner that action', () => {
+  const onPublish = vi.fn()
+  const props = {version: 'approved-version', onVersionChange: vi.fn(), onReview: vi.fn(), onApprove: vi.fn(),
+    onConfirmed: vi.fn(), confirmed: false}
+  const inbox = {onOpen: vi.fn(), onReload: vi.fn(), onMore: vi.fn(), onPublish}
+  const {rerender} = render(<AgreementApprovalPanel {...props} inbox={inbox}/>)
+  const label = 'Send signing invitations'
+  expect(screen.queryByRole('button', {name: label})).toBeNull()
+  const ownerInbox = {...inbox, canPublishInvitations: true as const}
+  rerender(<AgreementApprovalPanel {...props} version="" inbox={ownerInbox}/>)
+  expect(screen.getByRole('button', {name: label}).hasAttribute('disabled')).toBe(true)
+  rerender(<AgreementApprovalPanel {...props} inbox={ownerInbox}/>)
+  fireEvent.click(screen.getByRole('button', {name: label}))
+  expect(onPublish).toHaveBeenCalledTimes(1)
+  expect(onPublish).toHaveBeenCalledWith('approved-version')
+  rerender(<AgreementApprovalPanel {...props} inbox={{...ownerInbox, publishedVersion: 'approved-version'}}/>)
+  expect(screen.getByText('Signing invitations published.')).toBeTruthy()
 })

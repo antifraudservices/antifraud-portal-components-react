@@ -28,6 +28,9 @@ type AgreementInbox = Readonly<{
   onReload: () => void
   onMore: () => void
   onOpen: (version: string) => void
+  canPublishInvitations?: true
+  onPublish?: (version: string) => void
+  publishedVersion?: string
   offlineHref?: (version: string, format?: 'proof-annex') => string
 }>
 
@@ -83,8 +86,12 @@ export function AgreementApprovalPanel({
       <input id={id + '-version'} value={version} onChange={event => onVersionChange(event.target.value)}
         disabled={busy} required maxLength={80} autoComplete="off" />
       <button type="submit" disabled={busy || !version.trim()}>Review agreement</button>
+      {inbox?.canPublishInvitations && inbox.onPublish && <button type="button"
+        disabled={busy || !version.trim()} onClick={() => inbox.onPublish?.(version.trim())}>Send signing invitations</button>}
     </form>
     {busy && <p role="status">Checking the agreement…</p>}
+    {inbox?.publishedVersion && inbox.publishedVersion === version.trim()
+      && <p role="status">Signing invitations published.</p>}
     {error && <p role="alert">{error}</p>}
     {review && <>
       <p>{review.signing === 'ordered' ? 'The parties sign in order.' : 'The parties can sign independently.'}</p>
