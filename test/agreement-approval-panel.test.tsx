@@ -1,4 +1,4 @@
-// Flow contract: an agreement review exposes the exact original and requests signing only after explicit confirmation. Unsigned, unavailable and completed states never present an enabled approval. Offer downloads only for completed entries with the server export permission.
+// Flow contract: an agreement review exposes the exact original and requests signing only after explicit confirmation. Unsigned, unavailable and completed states never present an enabled approval. Offer downloads only for completed entries with the server export permission. The PDF also requires explicit server support and its own destination.
 import {fireEvent, render, screen} from '@testing-library/react'
 import {describe, expect, it, vi} from 'vitest'
 import {AgreementApprovalPanel} from '../src/agreement-approval-panel.js'
@@ -68,4 +68,31 @@ it('offers the exact offline download only for a permitted completed agreement',
   const link = screen.getByRole('link', {name: 'Download signed agreement for offline verification'})
   expect(link.getAttribute('href')).toBe('/agreements?offline=1&version=version%3Aa')
   expect(link.hasAttribute('download')).toBe(true)
+})
+
+
+it('offers the printable annex only for a completed entry with both server flags and a distinct URL', () => {
+  const base = {version: '', onVersionChange: vi.fn(), onReview: vi.fn(),
+    onApprove: vi.fn(), onConfirmed: vi.fn(), confirmed: false}
+  const inbox = {onOpen: vi.fn(), onReload: vi.fn(), onMore: vi.fn(),
+    entries: [
+      {agreementReference: 'Ready to print', manifestVersion: 'version:pdf', status: 'complete' as const,
+        canExportOffline: true as const, canExportProofAnnex: true as const},
+      {agreementReference: 'Package only', manifestVersion: 'version:json', status: 'complete' as const,
+        canExportOffline: true as const},
+      {agreementReference: 'Waiting', manifestVersion: 'version:waiting', status: 'waiting' as const,
+        canExportOffline: true as const, canExportProofAnnex: true as const},
+    ]}
+  const {rerender} = render(<AgreementApprovalPanel {...base} inbox={{...inbox,
+    offlineHref: (version, format) => '/download?version=' + encodeURIComponent(version) + (format ? '&format=' + format : ''),
+  }}/>)
+  const name = 'Download printable signature annex (PDF)'
+  const link = screen.getByRole('link', {name})
+  expect(link.getAttribute('href')).toBe('/download?version=version%3Apdf&format=proof-annex')
+  expect(link.hasAttribute('download')).toBe(true)
+  expect(screen.getAllByRole('link', {name: 'Download signed agreement for offline verification'})).toHaveLength(2)
+  rerender(<AgreementApprovalPanel {...base} inbox={{...inbox,
+    offlineHref: version => '/download?version=' + encodeURIComponent(version),
+  }}/>)
+  expect(screen.queryByRole('link', {name})).toBeNull()
 })
