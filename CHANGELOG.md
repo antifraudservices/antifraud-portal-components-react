@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Offer accessible A4 and US Letter download actions for printable agreement and education signatures where the host supports both.
 - Offer a printable signature annex action for the same selected education credentials.
 
 - Show an authorized filing owner an action to publish invitations for the selected approved agreement version.

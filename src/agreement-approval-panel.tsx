@@ -31,7 +31,7 @@ type AgreementInbox = Readonly<{
   canPublishInvitations?: true
   onPublish?: (version: string) => void
   publishedVersion?: string
-  offlineHref?: (version: string, format?: 'proof-annex') => string
+  offlineHref?: (version: string, format?: 'proof-annex', paper?: 'letter') => string
 }>
 
 const invitationStatus = {
@@ -69,11 +69,17 @@ export function AgreementApprovalPanel({
           const offline = item.status === 'complete' && item.canExportOffline
             ? inbox.offlineHref?.(item.manifestVersion) : undefined
           const annex = offline && item.canExportProofAnnex ? inbox.offlineHref?.(item.manifestVersion, 'proof-annex') : undefined
+          const letterHref = annex && annex !== offline
+            ? inbox.offlineHref?.(item.manifestVersion, 'proof-annex', 'letter') : undefined
+          const letterAnnex = letterHref !== offline && letterHref !== annex ? letterHref : undefined
           return <li key={item.manifestVersion}>
             <strong>{item.agreementReference}</strong>
             <p>{invitationStatus[item.status]}</p>
             {offline && <p><a href={offline} download>Download signed agreement for offline verification</a></p>}
-            {annex && annex !== offline && <p><a href={annex} download>Download printable signature annex (PDF)</a></p>}
+            {annex && annex !== offline && <p><a href={annex} download>
+              {letterAnnex ? 'Download printable signature annex (A4 PDF)' : 'Download printable signature annex (PDF)'}
+            </a></p>}
+            {letterAnnex && <p><a href={letterAnnex} download>Download printable signature annex (US Letter PDF)</a></p>}
             {item.status === 'ready' && <button type="button" onClick={() => inbox.onOpen(item.manifestVersion)}
               disabled={busy}>Review {item.agreementReference}</button>}
           </li>
