@@ -19,6 +19,7 @@ export type AgreementInvitationItem = Readonly<{
   manifestVersion: string
   status: 'ready' | 'waiting' | 'signed' | 'complete'
   canExportOffline?: true
+  canExportProofAnnex?: true
 }>
 
 type AgreementInbox = Readonly<{
@@ -27,7 +28,7 @@ type AgreementInbox = Readonly<{
   onReload: () => void
   onMore: () => void
   onOpen: (version: string) => void
-  offlineHref?: (version: string) => string
+  offlineHref?: (version: string, format?: 'proof-annex') => string
 }>
 
 const invitationStatus = {
@@ -61,16 +62,19 @@ export function AgreementApprovalPanel({
       <h3 id={id + '-inbox'}>My agreements</h3>
       <button type="button" onClick={inbox.onReload} disabled={busy}>Find my agreements</button>
       {inbox.entries && (inbox.entries.length ? <ul>
-        {inbox.entries.map(item => <li key={item.manifestVersion}>
-          <strong>{item.agreementReference}</strong>
-          <p>{invitationStatus[item.status]}</p>
-          {item.status === 'complete' && item.canExportOffline && inbox.offlineHref &&
-            <a href={inbox.offlineHref(item.manifestVersion)} download>
-              Download signed agreement for offline verification
-            </a>}
-          {item.status === 'ready' && <button type="button" onClick={() => inbox.onOpen(item.manifestVersion)}
-            disabled={busy}>Review {item.agreementReference}</button>}
-        </li>)}
+        {inbox.entries.map(item => {
+          const offline = item.status === 'complete' && item.canExportOffline
+            ? inbox.offlineHref?.(item.manifestVersion) : undefined
+          const annex = offline && item.canExportProofAnnex ? inbox.offlineHref?.(item.manifestVersion, 'proof-annex') : undefined
+          return <li key={item.manifestVersion}>
+            <strong>{item.agreementReference}</strong>
+            <p>{invitationStatus[item.status]}</p>
+            {offline && <p><a href={offline} download>Download signed agreement for offline verification</a></p>}
+            {annex && annex !== offline && <p><a href={annex} download>Download printable signature annex (PDF)</a></p>}
+            {item.status === 'ready' && <button type="button" onClick={() => inbox.onOpen(item.manifestVersion)}
+              disabled={busy}>Review {item.agreementReference}</button>}
+          </li>
+        })}
       </ul> : <p>No agreements found on this page.</p>)}
       {inbox.nextCursor && <button type="button" onClick={inbox.onMore} disabled={busy}>Load more agreements</button>}
     </section>}

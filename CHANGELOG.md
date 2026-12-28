@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Offer separate protected downloads for the signed agreement package and the printable PDF annex.
+
 - Explain governed document upload refusals and keep the selected file and filing details available.
 
 - Display approved section and document type labels while keeping identifiers for filing and downloads.
