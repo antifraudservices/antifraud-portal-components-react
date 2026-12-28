@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-28
+
 - Offer accessible A4 and US Letter download actions for printable agreement and education signatures where the host supports both.
 - Offer a printable signature annex action for the same selected education credentials.
 
