@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show an authorized filing owner an action to publish invitations for the selected approved agreement version.
+
 - Offer separate protected downloads for the signed agreement package and the printable PDF annex.
 
 - Explain governed document upload refusals and keep the selected file and filing details available.
