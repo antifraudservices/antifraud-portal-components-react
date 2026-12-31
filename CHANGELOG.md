@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.0 - 2026-12-31
+
 - Document promotion of the locally verified container by digest without rebuilding.
 
 - Add a shared support workspace to submit a report, view and reply to personal tickets, and browse the authorized organization view by organization or API service. Show published shared incidents and expose follow controls when supported by the host.
