@@ -29,3 +29,5 @@ export * from './fulfillment-approval-panel.js'
 export * from './invoice-issuance-panel.js'
 
 export * from './standing-invoice-access-panel.js'
+
+export { SupportWorkspace, type SupportWorkspaceProps, type SupportReport, type SupportTicket, type SupportTicketStatus } from './support-workspace.js'

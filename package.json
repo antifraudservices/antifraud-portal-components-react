@@ -9,6 +9,11 @@
     "./dist/conversation-surface.js": "./dist/conversation-surface.web.js"
   },
   "exports": {
+    "./support-workspace": {
+      "types": "./dist/support-workspace.d.ts",
+      "default": "./dist/support-workspace.js"
+    },
+    "./support-workspace.css": "./dist/support-workspace.css",
     "./current-subject-selector": {
       "types": "./dist/current-subject-selector.d.ts",
       "default": "./dist/current-subject-selector.js"
@@ -127,7 +132,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs'); for(const file of ['current-subject-selector.css','account-communications.css','communication-threads.css','styles.css','device-assistance-preferences.css','service-activation.css','identity-entry.css','professional-profile.css'])fs.copyFileSync('src/'+file,'dist/'+file)\"",
+    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs'); for(const file of ['current-subject-selector.css','account-communications.css','communication-threads.css','styles.css','device-assistance-preferences.css','service-activation.css','identity-entry.css','professional-profile.css','support-workspace.css'])fs.copyFileSync('src/'+file,'dist/'+file)\"",
     "test": "vitest run",
     "test:legacy:workforce": "vitest run test/organization-workforce-administration.test.tsx",
     "typecheck": "tsc -p tsconfig.json --noEmit"

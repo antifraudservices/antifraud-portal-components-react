@@ -1,0 +1,137 @@
+.afpc-support {
+  --support-text: var(--afcc-text, #162638);
+  --support-muted: var(--afcc-muted, #4f6275);
+  --support-border: var(--afcc-border, #d5dfe8);
+  --support-panel: var(--afcc-panel, #fff);
+  --support-soft: var(--afcc-panel-muted, #eef5f7);
+  --support-action: #12636e;
+  --support-status: #174e60;
+  --support-status-bg: #e1f2f5;
+  --support-wait: #6a4300;
+  --support-wait-bg: #fff0d1;
+  --support-done: #16614a;
+  --support-done-bg: #e1f4e9;
+  --support-error: #a32c2c;
+  color: var(--support-text);
+  display: grid;
+  gap: 1.25rem;
+  inline-size: 100%;
+  max-inline-size: 69rem;
+  margin-inline: auto;
+}
+:is([data-theme='dark'], .dark) .afpc-support {
+  color-scheme: dark;
+  --support-text: var(--afcc-text, #ecf4fb);
+  --support-muted: var(--afcc-muted, #b4c4d3);
+  --support-border: var(--afcc-border, #42556a);
+  --support-panel: var(--afcc-panel, #192638);
+  --support-soft: var(--afcc-panel-muted, #24374a);
+  --support-action: #16636f;
+  --support-error: #ffaaaa;
+}
+.afpc-support :is(h1, h2, p) { margin: 0; }
+.afpc-support h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; line-height: 1.07; }
+.afpc-support h2 { font-size: 1.3rem; letter-spacing: -.025em; }
+.afpc-support-heading,
+.afpc-support-ticket-meta,
+.afpc-support-messages header,
+.afpc-support-thread-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.afpc-support-heading { justify-content: space-between; gap: 1rem; }
+.afpc-support-heading p { color: var(--support-muted); margin-block-start: .5rem; line-height: 1.45; }
+.afpc-support button { font: inherit; cursor: pointer; }
+.afpc-support button:disabled { opacity: .65; cursor: default; }
+.afpc-support :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.afpc-support .afpc-support-primary {
+  background: var(--support-action);
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  min-block-size: 2.75rem;
+  padding: .55rem 1rem;
+  font-weight: 650;
+  justify-self: start;
+}
+.afpc-support .afpc-support-primary:focus-visible { outline-color: var(--support-text); }
+.afpc-support .afpc-support-back {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: .35rem 0;
+  justify-self: start;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.afpc-support-panel {
+  background: var(--support-panel);
+  border: 1px solid var(--support-border);
+  border-radius: .9rem;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 1.65rem);
+  min-inline-size: 0;
+}
+.afpc-support-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.afpc-support-filters button {
+  background: var(--support-panel);
+  color: inherit;
+  border: 1px solid var(--support-border);
+  border-radius: .45rem;
+  min-block-size: 2.5rem;
+  padding: .45rem .65rem;
+}
+.afpc-support-filters button[aria-pressed='true'] { background: var(--support-soft); border-color: currentColor; font-weight: 650; }
+.afpc-support-filters button span { color: var(--support-muted); margin-inline-start: .25rem; font-variant-numeric: tabular-nums; }
+.afpc-support-tickets, .afpc-support-messages { list-style: none; margin: 0; padding: 0; }
+.afpc-support-tickets li { border-block-start: 1px solid var(--support-border); }
+.afpc-support-tickets button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: .9rem .5rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  text-align: start;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.afpc-support-tickets button:hover { background: var(--support-soft); }
+.afpc-support-tickets button > span:first-child { display: grid; gap: .18rem; }
+.afpc-support-ticket-meta { justify-content: flex-end; flex-shrink: 0; }
+.afpc-support-number, .afpc-support-context, .afpc-support time, .afpc-support-hint { color: var(--support-muted); font-size: .85rem; }
+.afpc-support-status { background: var(--support-status-bg); color: var(--support-status); border-radius: .35rem; padding: .25rem .5rem; font-size: .81rem; font-weight: 650; }
+.afpc-support-status[data-status='awaiting-reply'] { background: var(--support-wait-bg); color: var(--support-wait); }
+.afpc-support-status:is([data-status='resolved'], [data-status='closed']),
+.afpc-support .afpc-support-receipt { background: var(--support-done-bg); color: var(--support-done); }
+.afpc-support .afpc-support-receipt, .afpc-support .afpc-support-empty { padding: .8rem 1rem; border-radius: .5rem; }
+.afpc-support-empty { background: var(--support-soft); }
+.afpc-support-form, .afpc-support-form fieldset { display: grid; gap: .85rem; }
+.afpc-support-form { max-inline-size: 47rem; }
+.afpc-support-form fieldset { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+.afpc-support label { display: grid; gap: .35rem; font-weight: 650; min-inline-size: 0; }
+.afpc-support :is(input, select, textarea) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: .55rem .65rem;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: var(--support-panel);
+  border: 1px solid var(--support-border);
+  border-radius: .45rem;
+}
+.afpc-support textarea { resize: vertical; }
+.afpc-support-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
+.afpc-support [role='alert'] { color: var(--support-error); }
+.afpc-support-preview { max-inline-size: 100%; max-block-size: 15rem; object-fit: contain; object-position: left; border-radius: .45rem; }
+.afpc-support-messages { display: grid; gap: .6rem; }
+.afpc-support-messages li { background: var(--support-soft); border-radius: .55rem; display: grid; gap: .45rem; padding: .8rem; }
+.afpc-support-messages p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+@media (max-width: 36rem) {
+  .afpc-support-tickets button { align-items: flex-start; flex-direction: column; }
+  .afpc-support-ticket-meta { justify-content: flex-start; }
+}
