@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a shared support workspace to submit a report, view and reply to personal tickets, and browse the authorized organization view by organization or API service. Show published shared incidents and expose follow controls when supported by the host.
+
 ## 0.6.0 - 2026-12-28
 
 - Offer accessible A4 and US Letter download actions for printable agreement and education signatures where the host supports both.

@@ -36,6 +36,14 @@ Import `styles.css` once, or use the relevant independent stylesheet such as
 header slot for the common `PortalHeader`, keeping typography, theme and text
 size consistent across applications. React and React DOM are peer dependencies.
 
+## Integrate the support workspace
+
+Import `SupportWorkspace` from `antifraud-portal-components-react/support-workspace` and load `antifraud-portal-components-react/support-workspace.css` when the host does not already load the package styles. Add the localized navigation link in the host header or workspace.
+
+Pass the signed-in reporter's tickets and the service and organization options authorized by the host. A catalog link can provide `initialServiceId` to preselect a service from those options. `organizationView` enables organization browsing and takes a separately authorized result. `sharedView` accepts published incident summaries and customer-visible updates. Supply its `onFollow` action only when the host supports subscriptions and notifications. The host refreshes the view after confirmation. Organization and shared views are read-only.
+
+The host owns authentication, authorization, support-system transport and readback. Recheck membership and roles for each list, detail, attachment and write. Keep private conversations, private notes and attachments out of data passed to peers. For creation, use the supplied `requestId` to recover the same ticket on a retry of the same submission. Return a ticket number only after creation is confirmed; refresh the personal list after creation and replies.
+
 ## Integrate communications
 
 Import `CommunicationThreads` from
